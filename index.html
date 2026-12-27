@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indicator Finder | 1,000 Top-Ranked TradingView Indicators</title>
+<meta name="description" content="Search 1,000 ranked TradingView indicators by purpose. Compare descriptions in Excel or CSV, or upload your file to ChatGPT. Lite $3, Full $7.">
+<style>
+:root{color-scheme:dark;--mint:#65edbb;--text:#f5f8fa;--muted:#abb9cb;--rule:#283545;--panel:#101b29}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#080f19;color:var(--text);font:16px/1.6 system-ui,sans-serif;margin:0}
+main,header,footer{width:min(1080px,91%);margin:auto}
+header,nav,.brand,.row,.foot{display:flex;align-items:center;gap:20px}
+header,.row,.foot{justify-content:space-between}
+.topbar{background:#f9fbfe;color:#101c2c;--mint:#087657}
+header{padding:22px 0}
+.brand{font-size:21px;letter-spacing:-.8px;font-weight:750;gap:11px}
+.logo{display:flex;align-items:center;gap:4px;transform:skew(-10deg)}
+.logo i{background:var(--mint);width:6px;height:16px;border-radius:2px}
+.logo i:nth-child(2){height:27px}
+.logo i:last-child{height:19px}
+a{color:var(--mint);text-underline-offset:4px}
+header a{color:inherit;text-decoration:none}
+header a:hover{color:var(--mint)}
+nav a{font-weight:650}
+button{border:0;background:none;color:var(--mint);padding:0;font-weight:650}
+:focus-visible{outline:3px solid #92adff;outline-offset:4px}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.12;letter-spacing:-.045em}
+h1{font-size:clamp(36px,4vw,53px);margin:12px 0 16px}
+h2{font-size:clamp(28px,3vw,36px);margin-bottom:16px}
+p,li,footer{color:var(--muted)}
+.label{display:flex;align-items:center;gap:10px;font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mint)}
+.sheet{width:23px;height:24px;border:2px solid currentColor;border-radius:3px;background:linear-gradient(currentColor 3px,transparent 3px),linear-gradient(90deg,transparent 35%,currentColor 35% 42%, transparent 42%),repeating-linear-gradient(transparent 6px,currentColor 6px 7px)}
+.purchase,.guide{display:grid;grid-template-columns:1.28fr 1fr;align-items:start;gap:6%;padding:52px 0}
+fieldset{margin:25px 0 12px;border:0;padding:0;min-width:0}
+legend{font-weight:650;padding:0}
+label{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;cursor:pointer;margin-top:12px;border:1px solid #405269;background:#101b29;padding:18px;border-radius:14px}
+label:hover{border-color:#8ab6bd}
+label:has(:checked){background:#102b2b;border-color:var(--mint);box-shadow:inset 0 0 0 1px var(--mint)}
+input{margin:0;width:20px;height:20px;accent-color:var(--mint)}
+.pick{display:inline-block;margin-left:4px;color:var(--mint);font-size:12px;font-weight:650;vertical-align:2px}
+label strong{font-size:18px}
+label small{display:block;color:#becbd7;line-height:1.45;font-size:15px;margin-top:3px}
+label b{font-size:29px;letter-spacing:-.04em}
+.sample{font-size:14px}
+.checkout{background:#f9fbfe;color:#101c2c;color-scheme:light;border-radius:20px;padding:30px;box-shadow:0 20px 65px #0003}
+.checkout h2{font-size:28px}
+.checkout a,.checkout button{color:#155693}
+.checkout p{color:#48596a;font-size:14px}
+.row{padding:15px 0;border-top:1px solid #d8dfe6;font-weight:600}
+.row b{font-size:21px}
+#status:not(:empty){padding:16px 0}
+#retry{margin-bottom:15px}
+.delivery{margin-top:18px;border-top:1px solid #d8dfe6;padding-top:18px}
+.delivery strong{display:block;margin-bottom:4px}
+.checkout .legal{font-size:13px;margin-top:12px}
+.guide{border-top:1px solid var(--rule);align-items:center}
+.guide ol{padding-left:1.3em;margin:0}
+li{padding-left:5px;margin:8px 0}
+li::marker{color:var(--mint);font-weight:700}
+.prompt{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:25px}
+.prompt p{color:#ebf1f7;font-size:17px;margin:12px 0 18px}
+details{border-top:1px solid var(--rule);padding:19px 0}
+summary{cursor:pointer;font-weight:650}
+details p{margin:12px 0;max-width:900px}
+footer{padding:32px 0;border-top:1px solid var(--rule);font-size:14px}
+.foot{flex-wrap:wrap;gap:14px}
+@media(max-width:850px){
+.purchase,.guide{grid-template-columns:1fr;gap:25px;padding:30px 0}
+main,header,footer{max-width:620px}
+}
+@media(max-width:600px){
+header{gap:8px;padding:16px 0}
+.brand{font-size:17px;gap:7px}
+nav{gap:12px}
+nav a{font-size:13px}
+label{padding:13px;gap:10px}
+label small{font-size:14px}
+label b{font-size:24px}
+.checkout,.prompt{padding:19px}
+fieldset{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+<header>
+  <a class="brand" href="#editions"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Indicator Finder</a>
+  <nav aria-label="Main"><a href="#chatgpt">ChatGPT guide</a><a href="https://postme205.github.io/TV-Indicators-List/faq.html">FAQ ↗</a></nav>
+</header>
+</div>
+<main id="editions">
+  <section class="purchase" aria-label="Choose and pay for your download">
+    <div>
+      <div class="label"><span class="sheet" aria-hidden="true"></span>Excel / CSV download</div>
+      <h1>1,000 top-ranked TradingView indicators</h1>
+      <p>With FULL, you can compare detailed explanations in Excel or upload the file to ChatGPT. Describe what you want to spot on a chart and ask which indicators match and why.</p>
+      <fieldset>
+        <legend>Choose your edition</legend>
+        <label><input type="radio" name="edition" value="FULL" checked>
+          <span><strong>FULL</strong> <span class="pick">Recommended</span><small>Get more detailed explanations for all 1,000 indicators. Give ChatGPT more context to compare similar tools.</small></span>
+          <b>$7</b>
+        </label>
+        <label><input type="radio" name="edition" value="LITE">
+          <span><strong>LITE</strong><small>Scan brief descriptions and filter all 1,000 indicators by keyword or rank.</small></span>
+          <b>$3</b>
+        </label>
+      </fieldset>
+      <a class="sample" href="https://i.postimg.cc/nrF0SsGC/LITEVersion-Short-Example.jpg" target="_blank" rel="noopener noreferrer">Preview LITE spreadsheet rows ↗</a>
+    </div>
+    <section class="checkout" aria-label="PayPal checkout">
+      <h2>Checkout</h2>
+      <div class="row" aria-live="polite"><span id="order">Indicator Finder · FULL</span><b id="price">$7 USD</b></div>
+      <div id="paypal-container-PD38T5YWCHGH4" hidden></div>
+      <div id="paypal-container-XKC739KYJ5GS4"></div>
+      <p id="status" role="status"></p>
+      <button id="retry" hidden>Retry PayPal</button>
+      <noscript>Enable JavaScript to pay with PayPal.</noscript>
+      <div class="delivery">
+        <strong>How you’ll get your file</strong>
+        <p>After payment, check the email address you use for PayPal. We’ll send your selected edition there. Download it and open it in Excel or Google Sheets.</p>
+      </div>
+      <p class="legal">Need help? <a href="mailto:postme.205@gmail.com">Contact support</a> · <a href="#disclaimer" id="terms">Disclaimer</a></p>
+    </section>
+  </section>
+  <section class="guide" id="chatgpt">
+    <div>
+      <h2>Search your file with ChatGPT</h2>
+      <ol>
+        <li>Save the spreadsheet from your email and attach it to a new ChatGPT conversation.</li>
+        <li>Describe what you want to spot, even if you don’t know the indicator’s name. Try the sample prompt.</li>
+        <li>Compare the matches with the original rows, then search for those names on TradingView.</li>
+      </ol>
+    </div>
+    <div class="prompt">
+      <div class="label">Example prompt</div>
+      <p id="example">Using only the attached spreadsheet, find up to five indicators that identify volatility squeezes and track momentum. Show each name, rank and a short explanation of how it matches. If the file lacks enough detail, say so.</p>
+      <button id="copy" aria-live="polite">Copy prompt</button>
+    </div>
+  </section>
+  <details id="disclaimer">
+    <summary>Important disclaimer</summary>
+    <p>Indicator Finder provides the LITE and FULL databases for research and education. We do not provide financial, investment or trading advice or recommend buying, selling or holding any security.</p>
+    <p>Rankings reflect data available at compilation and can change. Descriptions, classifications and summaries may use AI. Information in the file and responses from ChatGPT may be incomplete or inaccurate. Check original indicator documentation and independently evaluate any tools before trading.</p>
+    <p>Trading involves substantial risk, including loss of invested capital. Rankings and past performance cannot guarantee future results. You are responsible for your trading decisions.</p>
+    <p>Your purchase covers the compilation, organization and presentation of information. Creators retain their rights to indicators and source code. The file does not unlock paid, protected or invite-only scripts.</p>
+    <p>Indicator Finder is independent of TradingView, OpenAI and Microsoft. All trademarks belong to their respective owners.</p>
+    <p>The database is provided as is, without warranties to the extent permitted by law. To that extent, we disclaim liability for losses, damages or missed opportunities arising from use of the file or third-party analysis.</p>
+  </details>
+</main>
+<footer>
+  <div class="foot"><span>© Indicator Finder</span><a href="https://postme205.github.io/TV-Indicators-List/faq.html">Frequently asked questions ↗</a><a href="mailto:postme.205@gmail.com">Contact us</a></div>
+</footer>
+<script>
+const products = {
+  LITE: {id:'PD38T5YWCHGH4', price:3},
+  FULL: {id:'XKC739KYJ5GS4', price:7}
+};
+const retry = document.querySelector('#retry');
+const message = document.querySelector('#status');
+const sdkUrl = 'https://www.paypal.com/sdk/js?client-id=BAAZQ2ciOuBA0JCqEQCLsvXicj_0DDZLyucLtaAdZkY21oi0oJMrk8ZCRh4pqn4pLba6c93vjXYXZta6h4&components=hosted-buttons&disable-funding=venmo&currency=USD';
+let sdk;
+let selection = 0;
+function loadPayPal() {
+  if (!sdk) {
+    sdk = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = sdkUrl;
+      script.onload = () => window.paypal?.HostedButtons ? resolve(window.paypal) : reject();
+      script.onerror = reject;
+      document.head.append(script);
+    }).catch(error => {
+      sdk = undefined;
+      throw error;
+    });
+  }
+  return sdk;
+}
+async function checkout(edition) {
+  const request = ++selection;
+  const product = products[edition];
+  const container = '#paypal-container-' + product.id;
+  for (const box of document.querySelectorAll('div[id^="paypal-container-"]')) {
+    box.hidden = box.id !== container.slice(1);
+  }
+  document.querySelector('#order').textContent = 'Indicator Finder · ' + edition;
+  document.querySelector('#price').textContent = '$' + product.price + ' USD';
+  retry.hidden = true;
+  message.textContent = 'Loading PayPal checkout…';
+  const timer = setTimeout(() => {
+    if (request === selection) message.textContent = 'PayPal is taking longer than expected. Refresh the page to retry or contact support.';
+  }, 15000);
+  try {
+    const paypal = await loadPayPal();
+    if (request !== selection) return;
+    if (!product.rendering) {
+      product.rendering = Promise.resolve(paypal.HostedButtons({hostedButtonId:product.id}).render(container))
+        .catch(error => {
+          document.querySelector(container).replaceChildren();
+          product.rendering = undefined;
+          throw error;
+        });
+    }
+    await product.rendering;
+    if (request === selection) message.textContent = '';
+  } catch {
+    if (request === selection) {
+      message.textContent = 'PayPal could not load. Please retry or contact support.';
+      retry.hidden = false;
+    }
+  } finally {
+    clearTimeout(timer);
+  }
+}
+function showSelectedEdition() {
+  checkout(document.querySelector('input[name="edition"]:checked').value);
+}
+document.querySelectorAll('input[name="edition"]').forEach(input => {
+  input.addEventListener('change', showSelectedEdition);
+});
+retry.onclick = showSelectedEdition;
+document.querySelector('#terms').onclick = () => {
+  document.querySelector('#disclaimer').open = true;
+};
+showSelectedEdition();
+window.addEventListener('pageshow', event => {
+  if (event.persisted) showSelectedEdition();
+});
+</script>
+<script>
+const promptText = document.querySelector('#example');
+const copyButton = document.querySelector('#copy');
+copyButton.onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(promptText.textContent);
+    copyButton.textContent = 'Copied!';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(promptText);
+    window.getSelection().removeAllRanges();
+    window.getSelection().addRange(range);
+    copyButton.textContent = 'Text selected · Copy manually';
+  }
+  setTimeout(() => { copyButton.textContent = 'Copy prompt'; }, 3000);
+};
+</script>
+</body>
+</html>
