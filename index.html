@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Indicator Finder | 1,000 Top-Ranked TradingView Indicators</title>
-<meta name="description" content="Search 1,000 ranked TradingView indicators by purpose. Compare descriptions in Excel or CSV, or upload your file to ChatGPT. Lite $3, Full $7.">
+<meta name="description" content="Search 1,000 ranked TradingView indicators by purpose. Compare descriptions in Excel or CSV, or upload your file to ChatGPT, Gemini or Claude. Lite $3, Full $7.">
 <style>
 :root{color-scheme:dark;--mint:#65edbb;--text:#f5f8fa;--muted:#abb9cb;--rule:#283545;--panel:#101b29}
 *{box-sizing:border-box}
@@ -63,15 +63,11 @@ label b{font-size:29px;letter-spacing:-.04em}
 .delivery{margin-top:18px;border-top:1px solid #d8dfe6;padding-top:18px}
 .delivery strong{display:block;margin-bottom:4px}
 .checkout .legal{font-size:13px;margin-top:12px}
-.guide{border-top:1px solid var(--rule);align-items:center}
-.guide .instructions{margin:14px 0 22px}
-.guide strong,.match dt::before{color:var(--mint)}
-.match h3{font-size:clamp(23px,2.4vw,29px);line-height:1.2;letter-spacing:-.035em;margin:12px 0 4px}
-.match dl{border-block:1px solid var(--rule);padding:18px 0;margin:18px 0}
-.match dt{font-weight:700}
-.match dt::before{content:"✓";margin-right:9px}
-.match dd{margin:4px 0 0;color:var(--muted)}
-.match dd + dt{margin-top:16px}
+.guide{border-top:1px solid var(--rule);grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}
+.guide .intro{grid-column:1/-1}
+.guide strong{color:var(--mint)}
+.guide .prompt{display:flex;flex-direction:column}
+.guide button{margin-top:auto;align-self:flex-start}
 .prompt{background:var(--panel);border:1px solid var(--rule);border-radius:16px;padding:25px}
 .prompt p{color:#ebf1f7;font-size:17px;margin:12px 0 18px}
 details{border-top:1px solid var(--rule);padding:19px 0}
@@ -100,7 +96,7 @@ fieldset{margin-top:16px}
 <div class="topbar">
 <header>
   <a class="brand" href="#editions"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>Indicator Finder</a>
-  <nav aria-label="Main"><a href="#chatgpt">ChatGPT guide</a><a href="https://postme205.github.io/IndicatorFinder/faq.html">FAQ ↗</a></nav>
+  <nav aria-label="Main"><a href="#chatgpt">AI guide</a><a href="https://postme205.github.io/IndicatorFinder/faq.html">FAQ ↗</a></nav>
 </header>
 </div>
 <main id="editions">
@@ -108,11 +104,11 @@ fieldset{margin-top:16px}
     <div>
       <div class="label"><span class="sheet" aria-hidden="true"></span>Excel / CSV download</div>
       <h1>1,000 top-ranked TradingView indicators</h1>
-      <p>With FULL, you can compare detailed explanations in Excel or upload the file to ChatGPT. Describe what you want to spot on a chart and ask which indicators match and why.</p>
+      <p>With FULL, you can compare detailed explanations in Excel or upload the file to ChatGPT, Gemini or Claude. Describe what you want to spot on a chart and ask which indicators match and why.</p>
       <fieldset>
         <legend>Choose your edition</legend>
         <label><input type="radio" name="edition" value="FULL" checked>
-          <span><strong>FULL</strong> <span class="pick">Recommended</span><small>Get more detailed explanations for all 1,000 indicators. Give ChatGPT more context to compare similar tools.</small></span>
+          <span><strong>FULL</strong> <span class="pick">Recommended</span><small>Get more detailed explanations for all 1,000 indicators. Give your AI assistant more context to compare similar tools.</small></span>
           <b>$7</b>
         </label>
         <label><input type="radio" name="edition" value="LITE">
@@ -152,36 +148,28 @@ fieldset{margin-top:16px}
     </section>
   </section>
   <section class="guide" id="chatgpt" aria-labelledby="guide-title">
-    <div>
-      <h2 id="guide-title">Ask ChatGPT in your own words</h2>
-      <p>What if you know exactly what you want to spot on a chart, but have no idea what the indicator is called?</p>
-      <p class="instructions">Attach your Indicator Finder Excel or CSV file to a new ChatGPT conversation. Ask it to search the 1,000 descriptions in your file and compare the matches. Try this example.</p>
-      <div class="prompt">
-        <div class="label">Example prompt</div>
-        <p id="example">Find me five indicators that detect <strong>volatility squeezes</strong> and track <strong>momentum</strong>. Compare them and explain how they work.</p>
-        <button id="copy" aria-live="polite">Copy prompt</button>
-      </div>
+    <div class="intro">
+      <h2 id="guide-title">Ask ChatGPT, Gemini or Claude</h2>
+      <p>Start a chat with your preferred AI assistant and attach your Indicator Finder spreadsheet in a supported format (Excel or CSV). Describe your strategy in your own words or copy a prompt below. Choose a chat with web access so the assistant can check the original TradingView pages.</p>
     </div>
-    <div class="match">
-      <div class="label">One match from the spreadsheet</div>
-      <h3>Squeeze Momentum Indicator</h3>
-      <p>by LazyBear</p>
-      <dl>
-        <dt>Volatility squeezes</dt>
-        <dd>It flags a squeeze when the Bollinger Bands move inside the Keltner Channel. It marks the release when the bands move back outside.</dd>
-        <dt>Momentum</dt>
-        <dd>Colored bars show the direction of momentum and whether it’s getting stronger or weaker.</dd>
-      </dl>
-      <p><strong>With FULL,</strong> ChatGPT can compare the detailed explanations behind each match. Use the links in your spreadsheet to open the indicator or its creator’s page on TradingView.</p>
+    <div class="prompt">
+      <div class="label">Volatility squeezes &amp; momentum</div>
+      <p>Find five indicators in my spreadsheet that detect <strong>volatility squeezes</strong> and track <strong>momentum</strong>. Check each indicator’s TradingView page and link to it. Explain how each one detects a squeeze, signals its release and shows changes in momentum. Compare the five side by side.</p>
+      <button type="button" aria-live="polite">Copy prompt</button>
+    </div>
+    <div class="prompt">
+      <div class="label">Shorting low-float gap-ups</div>
+      <p>I trade <strong>low-float stocks that gap up 50% or more</strong>. I use a <strong>1-minute chart</strong> to look for short entries as momentum fades. Which indicator in my spreadsheet best fits this strategy, and why? Check each candidate’s TradingView page. Compare the results in a table with the indicator name, rank, short-entry signal, limitations and source link. For each indicator, use bullet points to explain how it works, what confirms a potential entry and what invalidates the setup.</p>
+      <button type="button" aria-live="polite">Copy prompt</button>
     </div>
   </section>
   <details id="disclaimer">
     <summary>Important disclaimer</summary>
     <p>Indicator Finder provides the LITE and FULL databases for research and education. We do not provide financial, investment or trading advice or recommend buying, selling or holding any security.</p>
-    <p>Rankings reflect data available at compilation and can change. Descriptions, classifications and summaries may use AI. Information in the file and responses from ChatGPT may be incomplete or inaccurate. Check original indicator documentation and independently evaluate any tools before trading.</p>
+    <p>Rankings reflect data available at compilation and can change. Descriptions, classifications and summaries may use AI. Information in the file and responses from AI assistants may be incomplete or inaccurate. Check original indicator documentation and independently evaluate any tools before trading.</p>
     <p>Trading involves substantial risk, including loss of invested capital. Rankings and past performance cannot guarantee future results. You are responsible for your trading decisions.</p>
     <p>Your purchase covers the compilation, organization and presentation of information. Creators retain their rights to indicators and source code. The file does not unlock paid, protected or invite-only scripts.</p>
-    <p>Indicator Finder is independent of TradingView, OpenAI and Microsoft. All trademarks belong to their respective owners.</p>
+    <p>Indicator Finder is independent of TradingView, OpenAI, Google, Anthropic and Microsoft. All trademarks belong to their respective owners.</p>
     <p>The database is provided as is, without warranties to the extent permitted by law. To that extent, we disclaim liability for losses, damages or missed opportunities arising from use of the file or third-party analysis.</p>
   </details>
 </main>
@@ -265,21 +253,25 @@ window.addEventListener('pageshow', event => {
 });
 </script>
 <script>
-const promptText = document.querySelector('#example');
-const copyButton = document.querySelector('#copy');
-copyButton.onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(promptText.textContent);
-    copyButton.textContent = 'Copied!';
-  } catch {
-    const range = document.createRange();
-    range.selectNodeContents(promptText);
-    window.getSelection().removeAllRanges();
-    window.getSelection().addRange(range);
-    copyButton.textContent = 'Text selected · Copy manually';
-  }
-  setTimeout(() => { copyButton.textContent = 'Copy prompt'; }, 3000);
-};
+document.querySelectorAll('.guide .prompt').forEach(card => {
+  const promptText = card.querySelector('p');
+  const copyButton = card.querySelector('button');
+  let resetTimer;
+  copyButton.onclick = async () => {
+    clearTimeout(resetTimer);
+    try {
+      await navigator.clipboard.writeText(promptText.textContent);
+      copyButton.textContent = 'Copied!';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(promptText);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+      copyButton.textContent = 'Text selected · Copy manually';
+    }
+    resetTimer = setTimeout(() => { copyButton.textContent = 'Copy prompt'; }, 3000);
+  };
+});
 </script>
 </body>
 </html>
