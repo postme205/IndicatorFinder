@@ -44,8 +44,14 @@ input{margin:0;width:20px;height:20px;accent-color:var(--mint)}
 label strong{font-size:18px}
 label small{display:block;color:#becbd7;line-height:1.45;font-size:15px;margin-top:3px}
 label b{font-size:29px;letter-spacing:-.04em}
-.samples{display:flex;flex-wrap:wrap;gap:8px 20px}
-.sample{font-size:14px}
+.samples{margin-top:18px;font-size:14px}
+.samples h3{font-size:16px;margin:0 0 6px}
+.sample-row{display:grid;grid-template-columns:52px 1fr 1fr 1fr;align-items:center;gap:8px;border-top:1px solid var(--rule);padding:10px 0}
+.sample-row a{display:inline-block;padding:4px 0}
+@media(max-width:520px){
+  .sample-row{grid-template-columns:1fr 1fr 1fr;font-size:13px}
+  .sample-row strong{grid-column:1/-1}
+}
 .checkout{background:#f9fbfe;color:#101c2c;color-scheme:light;border-radius:20px;padding:30px;box-shadow:0 20px 65px #0003}
 .checkout h2{font-size:28px}
 .checkout a,.checkout button{color:#155693}
@@ -114,10 +120,21 @@ fieldset{margin-top:16px}
           <b>$3</b>
         </label>
       </fieldset>
-      <div class="samples">
-        <a class="sample" href="https://i.postimg.cc/Yq3wSgsh/Indicator_Finder_-_[_FULL_]_Version_-_Short_Examlpe.jpg" target="_blank" rel="noopener noreferrer">Preview [ FULL ] spreadsheet rows ↗</a>
-        <a class="sample" href="https://i.postimg.cc/nrF0SsGC/Indicator_Finder_-_[_LITE_]_Version_-_Short_Examlpe.jpg" target="_blank" rel="noopener noreferrer">Preview [ LITE ] spreadsheet rows ↗</a>
-      </div>
+      <section class="samples" aria-label="Free spreadsheet samples">
+        <h3>Free spreadsheet samples</h3>
+        <div class="sample-row" role="group" aria-label="FULL samples">
+          <strong>FULL</strong>
+          <a href="https://i.postimg.cc/Yq3wSgsh/Indicator_Finder_-_[_FULL_]_Version_-_Short_Examlpe.jpg" target="_blank" rel="noopener noreferrer" aria-label="Image preview ↗ (FULL sample)">Image preview ↗</a>
+          <a href="https://cutt.ly/XyXQXDlV" target="_blank" rel="noopener noreferrer" aria-label="Download CSV (FULL sample)">Download CSV</a>
+          <a href="https://cutt.ly/WyXQE9Hk" target="_blank" rel="noopener noreferrer" aria-label="Download Excel (FULL sample)">Download Excel</a>
+        </div>
+        <div class="sample-row" role="group" aria-label="LITE samples">
+          <strong>LITE</strong>
+          <a href="https://i.postimg.cc/nrF0SsGC/Indicator_Finder_-_[_LITE_]_Version_-_Short_Examlpe.jpg" target="_blank" rel="noopener noreferrer" aria-label="Image preview ↗ (LITE sample)">Image preview ↗</a>
+          <a href="https://cutt.ly/Indicator-Finder---TradingView-Indiciators---LITE-Free-Examples--csv" target="_blank" rel="noopener noreferrer" aria-label="Download CSV (LITE sample)">Download CSV</a>
+          <a href="https://cutt.ly/Indicator-Finder---TradingView-Indiciators---LITE-Free-Examples--Excel" target="_blank" rel="noopener noreferrer" aria-label="Download Excel (LITE sample)">Download Excel</a>
+        </div>
+      </section>
     </div>
     <section class="checkout" aria-label="PayPal checkout">
       <h2>Checkout</h2>
