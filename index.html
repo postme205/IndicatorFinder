@@ -88,6 +88,21 @@ label b{font-size:24px}
 .checkout,.prompt{padding:19px}
 fieldset{margin-top:16px}
 }
+#preview-full{font-weight:400;text-decoration:underline;text-underline-offset:4px;text-align:left}
+#full-sample{width:min(96vw,1480px);max-width:96vw;max-height:92dvh;padding:18px;background:#fff;color:#142131;color-scheme:light;border:none;border-radius:14px}
+#full-sample::backdrop{background:#040a15cc}
+#full-sample .preview-title{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#full-sample h2{font-size:22px;margin:0}
+#full-sample button,#full-sample a{color:#09604f}
+#full-sample p{font-size:14px;color:#47596c;margin:10px 0}
+.sheet-scroll{overflow:auto;max-height:62vh;border:1px solid #c9d7d6}
+.sheet-scroll table{border-spacing:0;font-size:14px;line-height:1.45;text-align:left;width:100%;min-width:1350px}
+.sheet-scroll th,.sheet-scroll td{padding:10px;border-right:1px solid #d3dfdf;border-bottom:1px solid #d3dfdf;vertical-align:top;white-space:pre-line}
+.sheet-scroll th{background:#13634e;color:white;position:sticky;top:0}
+.sheet-scroll tr:nth-child(even){background:#eff7f4}
+.sheet-scroll td:nth-child(7){width:310px}
+.sheet-scroll td:nth-child(6){width:190px}
+.sheet-scroll td:nth-child(9){white-space:nowrap}
 </style>
 </head>
 <body>
@@ -115,7 +130,7 @@ fieldset{margin-top:16px}
         </label>
       </fieldset>
       <div class="samples">
-        <a class="sample" href="https://i.postimg.cc/nrF0SsGC/LITEVersion-Short-Example.jpg" target="_blank" rel="noopener noreferrer">Preview [ FULL ] spreadsheet rows ↗</a>
+        <button class="sample" id="preview-full" aria-haspopup="dialog" aria-controls="full-sample">Preview [ FULL ] spreadsheet rows ↗</button>
         <a class="sample" href="https://i.postimg.cc/nrF0SsGC/LITEVersion-Short-Example.jpg" target="_blank" rel="noopener noreferrer">Preview [ LITE ] spreadsheet rows ↗</a>
       </div>
     </div>
@@ -171,6 +186,35 @@ fieldset{margin-top:16px}
 <footer>
   <div class="foot"><span>© Indicator Finder</span><a href="https://postme205.github.io/IndicatorFinder/faq.html">Frequently asked questions ↗</a><a href="mailto:postme.205@gmail.com">Contact us</a></div>
 </footer>
+<dialog id="full-sample" aria-labelledby="full-title">
+  <div class="preview-title">
+    <h2 id="full-title">FULL spreadsheet preview</h2>
+    <form method="dialog"><button autofocus>Close ×</button></form>
+  </div>
+  <p>First five indicators · Scroll across to see detailed explanations and TradingView links.</p>
+  <div class="sheet-scroll" role="region" aria-label="FULL sample rows" tabindex="0">
+    <table><thead><tr><th scope="col">Top-Ranked</th><th scope="col">Boosts</th><th scope="col">Editors Pick</th><th scope="col">Indicator Name</th><th scope="col">Author</th><th scope="col">Short Description</th><th scope="col">Longer Description</th><th scope="col">Indicator Page ( Full Description )</th><th scope="col">Date Created</th><th scope="col">Author Page</th></tr></thead>
+    <tbody><tr><td>1</td><td>120,131</td><td></td><td>Squeeze Momentum Indicator [LazyBear]</td><td>LazyBear</td><td>Uses Bollinger Bands and Keltner Channels to flag squeezes and show momentum.</td><td>• Volatility squeeze: Bollinger Bands move inside the Keltner Channel
+• Release marker: the bands expand back outside the channel
+• Momentum histogram: bar color shows direction and whether momentum is strengthening</td><td><a href="https://www.tradingview.com/script/nqQ1DT5a-Squeeze-Momentum-Indicator-LazyBear/" target="_blank" rel="noopener noreferrer">Indicator page in TradingView ↗</a></td><td>2014-07-04</td><td><a href="https://www.tradingview.com/u/LazyBear/" target="_blank" rel="noopener noreferrer">Author page ↗</a></td></tr>
+<tr><td>2</td><td>88,144</td><td></td><td>SuperTrend</td><td>KivancOzbilgic</td><td>Tracks trend direction with an ATR-based trailing stop and reversal line.</td><td>• Trend and stop line: ATR offsets the line from price
+• Reversals: buy or sell markers appear when the line switches sides
+• Settings: 10-period ATR and 3× multiplier by default, with RMA or SMA smoothing</td><td><a href="https://www.tradingview.com/script/r6dAP7yi/" target="_blank" rel="noopener noreferrer">Indicator page in TradingView ↗</a></td><td>2020-03-13</td><td><a href="https://www.tradingview.com/u/KivancOzbilgic/" target="_blank" rel="noopener noreferrer">Author page ↗</a></td></tr>
+<tr><td>3</td><td>83,553</td><td></td><td>MacD Custom Indicator-Multiple Time Frame+All Available Options!</td><td>ChrisMoody</td><td>Plots MACD across timeframes with configurable plots and signals.</td><td>• MACD: view the oscillator across selected chart timeframes
+• Display: configurable MACD plots and signal options</td><td><a href="https://www.tradingview.com/script/OQx7vju0-MacD-Custom-Indicator-Multiple-Time-Frame-All-Available-Options/" target="_blank" rel="noopener noreferrer">Indicator page in TradingView ↗</a></td><td>2014-04-16</td><td><a href="https://www.tradingview.com/u/ChrisMoody/" target="_blank" rel="noopener noreferrer">Author page ↗</a></td></tr>
+<tr><td>4</td><td>67,638</td><td>1</td><td>Market Structure Break &amp; Order Block by EmreKb</td><td>EmreKb</td><td>Marks market structure breaks and their associated order blocks.</td><td>• Market structure: compares swing highs and lows to mark breaks
+• Order blocks: highlights the last opposite-direction candle before the relevant swing
+• Settings: configurable ZigZag length and Fibonacci breakout confirmation</td><td><a href="https://www.tradingview.com/script/DkE7UniD/" target="_blank" rel="noopener noreferrer">Indicator page in TradingView ↗</a></td><td>2022-06-19</td><td><a href="https://www.tradingview.com/u/EmreKb/" target="_blank" rel="noopener noreferrer">Author page ↗</a></td></tr>
+<tr><td>5</td><td>66,801</td><td></td><td>CM_Williams_Vix_Fix  Finds Market Bottoms</td><td>ChrisMoody</td><td>Uses a VIX-style measure and percentile highlights to flag potential bottoms.</td><td>• Volatility proxy: applies Larry Williams’ VIX-style calculation across asset classes
+• Bottom detection: percentile-based colors highlight elevated readings
+• Chart use: designed for daily charts and also works intraday</td><td><a href="https://www.tradingview.com/script/og7JPrRA-CM-Williams-Vix-Fix-Finds-Market-Bottoms/" target="_blank" rel="noopener noreferrer">Indicator page in TradingView ↗</a></td><td>2014-07-24</td><td><a href="https://www.tradingview.com/u/ChrisMoody/" target="_blank" rel="noopener noreferrer">Author page ↗</a></td></tr></tbody></table>
+  </div>
+</dialog>
+<script>
+document.querySelector('#preview-full').addEventListener('click', () => {
+  document.querySelector('#full-sample').showModal();
+});
+</script>
 <script>
 const products = {
   LITE: {id:'PD38T5YWCHGH4', price:3},
